@@ -21,10 +21,12 @@ jobs:
         if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" Restore-Arcade-Overview-*.zip --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" Restore-Arcade-Overview-*.zip vpk/pak38_dir.vpk --generate-notes
 
-      - name: Keep the zip as a build artifact
+      - name: Keep the files as a build artifact
         if: github.ref_type != 'tag'
         uses: actions/upload-artifact@v7
         with:
-          path: Restore-Arcade-Overview-*.zip
+          path: |
+            Restore-Arcade-Overview-*.zip
+            vpk/pak38_dir.vpk
