@@ -1,0 +1,14 @@
+/* g:panorama/styles/dashboard */
+#ArcadeOverviewSet {
+  height: 100%;
+  background-color: #000000aa;
+  visibility: collapse;
+}
+
+#TopBarSecondaryContent.ArcadeOverviewShown #ArcadeOverviewSet {
+  visibility: visible;
+}
+
+#TopBarSecondaryContent.ArcadeOverviewShown #TopBarSecondaryTabs .SecondaryTabSet {
+  padding-left: 0px;
+}

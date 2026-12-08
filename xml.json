@@ -1,0 +1,13 @@
+{
+  "panorama/layout/dashboard.xml": [
+    {
+      "action": "add_script",
+      "src": "s2r://panorama/scripts/arcade_overview.vjs"
+    },
+    {
+      "action": "insert_before",
+      "selector": "#TopBarSecondaryTabs",
+      "xml": "<Panel id=\"ArcadeOverviewSet\" hittest=\"false\"><Panel class=\"SecondaryTabSet\" hittest=\"false\"><RadioButton id=\"ArcadeOverviewTab\" group=\"SecondaryTabGroup\" class=\"SecondaryTabButton\" onactivate=\"DOTAShowCustomGamesOverviewPage()\"><Label text=\"#DOTA_TabName_ModsOverview\" /></RadioButton><Label class=\"SecondaryTabSeparator\" text=\"/\" /></Panel></Panel>"
+    }
+  ]
+}
