@@ -1,0 +1,30 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Pack the mod folder
+        run: git archive --format=zip --prefix="Restore Arcade Overview/" -o "Restore-Arcade-Overview-$GITHUB_REF_NAME.zip" HEAD
+
+      - name: Publish the release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" Restore-Arcade-Overview-*.zip --generate-notes
+
+      - name: Keep the zip as a build artifact
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v7
+        with:
+          path: Restore-Arcade-Overview-*.zip
